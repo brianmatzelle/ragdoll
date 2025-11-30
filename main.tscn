@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://vm3q14x6t01o"]
+
+[ext_resource type="Script" uid="uid://d1f8rs67tfngo" path="res://scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://0oan0qyc8wc2" path="res://scripts/player.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://ctvgswu8fsc1l" path="res://scripts/ragdoll.gd" id="3_h2yge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+material = SubResource("StandardMaterial3D_0xm2m")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1bvp3"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lquwl"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_0xm2m")
+
+[node name="Player" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 2, 5)
+script = ExtResource("2_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_h2yge")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="Ragdoll" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+script = ExtResource("3_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ragdoll"]
+shape = SubResource("CapsuleShape3D_1bvp3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ragdoll"]
+mesh = SubResource("CapsuleMesh_lquwl")

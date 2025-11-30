@@ -1,0 +1,36 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+
+# Build exports
+builds/
+*.exe
+*.pck
+*.zip
+*.ipa
+*.apk
+
+# iOS/Xcode
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Android
+.gradle/
+local.properties
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+

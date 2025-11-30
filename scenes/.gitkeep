@@ -1,0 +1,11 @@
+# Scene files (.tscn) will be created in Godot editor
+# These are XML-like files that define the node hierarchy
+
+# To create your first scene:
+# 1. Run: godot --editor .
+# 2. Create a new 3D Scene
+# 3. Add nodes: Camera3D, DirectionalLight3D, RigidBody3D, etc.
+# 4. Attach scripts from /scripts/ folder
+# 5. Save as main.tscn
+
+
